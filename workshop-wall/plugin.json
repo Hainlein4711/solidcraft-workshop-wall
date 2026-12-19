@@ -1,0 +1,131 @@
+{
+  "id": "workshop-wall",
+  "name": "Workshop Wall Mounts",
+  "version": "0.1.0",
+  "min_host_version": "0.57.0",
+  "description": "Parametric heavy-duty workshop wall mounts: attach 45° French Cleats, Euro-pegboard hooks (10×10 mm, 38 mm pitch), or 1/4\" imperial pegboard hooks (25.4 mm pitch) onto any flat face, plus printable French Cleat wall rails.",
+  "capabilities": ["commands@0.2"],
+  "runtime": {
+    "module": "workshop-wall.wasm",
+    "commands": [
+      "inspect.measure",
+      "model.faces",
+      "solid.box",
+      "solid.cylinder",
+      "solid.cone",
+      "sketch.create",
+      "sketch.line",
+      "sketch.finish",
+      "solid.extrude"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Workshop Wall",
+        "entries": ["attach-french-cleat", "french-cleat-rail", "attach-euro-hooks", "attach-pegboard-hooks"]
+      }
+    ],
+    "entries": [
+      {
+        "name": "attach-french-cleat",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach 45° French Cleat",
+          "x-solidcraft-field-order": "declared",
+          "required": ["faces"],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat back faces where the 45° French Cleat hanger bar will be joined.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": { "version": 1, "accept": ["face"] }
+            },
+            "cleat_length": { "type": "number", "title": "Cleat length (mm)", "default": 100.0, "minimum": 30.0, "maximum": 300.0 },
+            "cleat_thickness": { "type": "number", "title": "Cleat thickness (mm)", "default": 15.0, "minimum": 8.0, "maximum": 25.0 },
+            "cleat_height": { "type": "number", "title": "Cleat height (mm)", "default": 36.0, "minimum": 20.0, "maximum": 80.0 },
+            "lower_spacer": { "type": "boolean", "title": "Lower plumb spacer bar", "default": true },
+            "spacer_offset": { "type": "number", "title": "Spacer offset below cleat (mm)", "default": 60.0, "minimum": 30.0, "maximum": 200.0 },
+            "angle": { "type": "number", "title": "Rotation on face (°)", "default": 0.0, "minimum": 0.0, "maximum": 360.0 }
+          }
+        }
+      },
+      {
+        "name": "french-cleat-rail",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "French Cleat Wall Rail",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "length": { "type": "number", "title": "Rail length (mm)", "default": 180.0, "minimum": 60.0, "maximum": 300.0 },
+            "thickness": { "type": "number", "title": "Cleat thickness (mm)", "default": 15.0, "minimum": 8.0, "maximum": 25.0 },
+            "height": { "type": "number", "title": "Cleat height (mm)", "default": 40.0, "minimum": 24.0, "maximum": 80.0 },
+            "screw_holes": { "type": "integer", "title": "Wall screw holes", "default": 3, "minimum": 2, "maximum": 6 },
+            "screw_diameter": { "type": "number", "title": "Screw hole diameter (mm)", "default": 5.0, "minimum": 3.5, "maximum": 8.0 },
+            "countersink": { "type": "boolean", "title": "Countersink screw holes", "default": true },
+            "include_hanger": { "type": "boolean", "title": "Include matching hanger rail", "default": true }
+          }
+        }
+      },
+      {
+        "name": "attach-euro-hooks",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach Euro-Pegboard Hooks",
+          "x-solidcraft-field-order": "declared",
+          "required": ["faces"],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat back faces for 10×10 mm / 38 mm pitch Euro-pegboard hooks.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": { "version": 1, "accept": ["face"] }
+            },
+            "columns": { "type": "integer", "title": "Columns (38 mm pitch)", "default": 2, "minimum": 1, "maximum": 6 },
+            "rows": { "type": "integer", "title": "Rows (38 mm pitch)", "default": 1, "minimum": 1, "maximum": 3 },
+            "panel_thickness": { "type": "number", "title": "Metal panel thickness (mm)", "default": 1.5, "minimum": 1.0, "maximum": 4.0 },
+            "stabilizer": { "type": "boolean", "title": "Lower stabilizer pegs (38 mm below)", "default": true },
+            "clearance": { "type": "number", "title": "Fit clearance (mm)", "default": 0.25, "minimum": 0.0, "maximum": 0.8 },
+            "angle": { "type": "number", "title": "Rotation on face (°)", "default": 0.0, "minimum": 0.0, "maximum": 360.0 }
+          }
+        }
+      },
+      {
+        "name": "attach-pegboard-hooks",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach 1/4\" Pegboard Hooks",
+          "x-solidcraft-field-order": "declared",
+          "required": ["faces"],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat back faces for 1/4\" (6.35 mm) pegboard hooks.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": { "version": 1, "accept": ["face"] }
+            },
+            "columns": { "type": "integer", "title": "Columns", "default": 2, "minimum": 1, "maximum": 8 },
+            "rows": { "type": "integer", "title": "Rows", "default": 1, "minimum": 1, "maximum": 3 },
+            "hole_diameter": { "type": "number", "title": "Pegboard hole diameter (mm)", "default": 6.35, "minimum": 4.5, "maximum": 8.0 },
+            "board_thickness": { "type": "number", "title": "Board thickness (mm)", "default": 6.35, "minimum": 3.0, "maximum": 10.0 },
+            "pitch": { "type": "number", "title": "Hole pitch (mm)", "default": 25.4, "minimum": 20.0, "maximum": 38.0 },
+            "stabilizer": { "type": "boolean", "title": "Lower alignment pins", "default": true },
+            "clearance": { "type": "number", "title": "Fit clearance (mm)", "default": 0.2, "minimum": 0.0, "maximum": 0.8 },
+            "angle": { "type": "number", "title": "Rotation on face (°)", "default": 0.0, "minimum": 0.0, "maximum": 360.0 }
+          }
+        }
+      }
+    ]
+  },
+  "updates": {
+    "github": "Hainlein4711/solidcraft-workshop-wall"
+  }
+}

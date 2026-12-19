@@ -1,0 +1,4 @@
+crate/target/
+workshop-wall/workshop-wall.wasm
+workshop-wall.zip
+out/

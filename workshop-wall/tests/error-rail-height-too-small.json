@@ -1,0 +1,5 @@
+{
+  "entry": "french-cleat-rail",
+  "params": { "height": 24.0, "thickness": 22.0 },
+  "expect": { "error": "invalid_input", "message": "exceed thickness" }
+}

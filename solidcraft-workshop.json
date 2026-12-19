@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "workshop-wall",
+  "name": "Workshop Wall Mounts",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.57.0",
+  "summary": "Parametric heavy-duty workshop wall mounts: attach 45° French Cleats, Euro-pegboard (10×10 mm, 38 mm) & 1/4\" pegboard hooks to faces, plus French Cleat rails.",
+  "description": "README.md",
+  "category": "brackets",
+  "tags": [
+    "french-cleat",
+    "pegboard",
+    "euro-pegboard",
+    "wall-mount",
+    "workshop",
+    "brackets",
+    "hooks",
+    "3d-printing",
+    "mounting",
+    "organizer"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "workshop-wall-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-french-cleat.png",
+      "role": "image"
+    },
+    {
+      "path": "images/french-cleat-rail.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-euro-hooks.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-pegboard-hooks.png",
+      "role": "image"
+    }
+  ]
+}
