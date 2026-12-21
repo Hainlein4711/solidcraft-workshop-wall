@@ -1,5 +1,7 @@
 # Workshop Wall Mounts for SolidCraft
 
+> **Moved to [Wall Mounts](https://github.com/Hainlein4711/solidcraft-wall-mounts).** All tools of this plugin are now part of Wall Mounts, together with the SKÅDIS, openGrid, HSW/GOEWS and workshop-wall tools. This plugin gets no further updates.
+
 ![Workshop Wall Mounts overview](images/workshop-card.png)
 
 Parametric **heavy-duty workshop wall mounts** for [SolidCraft](https://solidcraft.io/), built as exact native geometry in clean-room Rust/WebAssembly (`craft:plugin@0.2.0`). Attach `45°` French Cleats, Euro-pegboard hooks (`10×10 mm`, `38 mm` pitch), or `1/4"` imperial pegboard hooks (`6.35 mm`, `25.4 mm` pitch) directly onto any flat face of your own designs, or generate printable French Cleat wall rails.
